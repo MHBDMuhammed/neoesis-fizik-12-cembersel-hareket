@@ -3,14 +3,7 @@
 import * as React from 'react';
 import { motion } from 'framer-motion';
 import { Badge } from '@/components/ui/badge';
-import {
-  Boxes,
-  Brain,
-  Code2,
-  Sparkles,
-  Target,
-  Zap
-} from 'lucide-react';
+import { Boxes, Brain, Code2, Sparkles, Target, Zap } from 'lucide-react';
 
 /**
  * LearningFeatures - Showcase of platform learning features
@@ -26,45 +19,45 @@ export function LearningFeatures() {
   const features = [
     {
       icon: Boxes,
-      title: '3D Görselleştirmeler',
+      title: 'Dinamik Simülasyonlar',
       description:
-        'Karmaşık kavramları 3D animasyonlar ve interaktif modeller ile görselleştirin.',
-      gradient: 'from-blue-500 to-cyan-500',
+        'Viraj alan araçlardan uydu yörüngelerine kadar çembersel hareketi 3D animasyonlarla gözlemle.',
+      gradient: 'from-sky-500 to-cyan-500',
     },
     {
       icon: Brain,
-      title: 'AI Destekli Öğrenme',
+      title: 'Çözüm Stratejisi Rehberi',
       description:
-        'Yapay zeka ile kişiselleştirilmiş geri bildirimler ve öğrenme yolu önerileri alın.',
-      gradient: 'from-purple-500 to-pink-500',
+        'Açısal momentum, tork ve enerji sorularında hangi yaklaşımı seçeceğin konusunda yönlendirme al.',
+      gradient: 'from-indigo-500 to-purple-500',
     },
     {
       icon: Code2,
-      title: 'Canlı Kod Örnekleri',
+      title: 'Formül Atlası',
       description:
-        'Syntax highlighting ve kopyalanabilir kod örnekleri ile pratik yapın.',
-      gradient: 'from-green-500 to-emerald-500',
+        'Radyan ölçümlerinden merkezcil ivmeye kadar tüm formülleri görsel ve metinsel açıklamalarla hatırla.',
+      gradient: 'from-emerald-500 to-teal-500',
     },
     {
       icon: Target,
-      title: 'İnteraktif Quiz',
+      title: 'Gerçek Dünya Senaryoları',
       description:
-        'Her ders sonunda quiz soruları ile öğrendiklerinizi test edin ve pekiştirin.',
-      gradient: 'from-orange-500 to-red-500',
+        'Virajlı yollar, konik sarkaçlar ve uzay manevraları gibi somut örneklerle teoriyi bağdaştır.',
+      gradient: 'from-blue-500 to-orange-500',
     },
     {
       icon: Sparkles,
-      title: 'Adım Adım Rehber',
+      title: 'Adım Adım Çalışma Planı',
       description:
-        'Karmaşık konuları küçük, anlaşılır adımlara bölerek öğrenin.',
-      gradient: 'from-yellow-500 to-orange-500',
+        'Her sayfada kavram ısınması, uygulamalı örnek ve sınav tarzı soruyla ritmini koru.',
+      gradient: 'from-amber-500 to-orange-500',
     },
     {
       icon: Zap,
-      title: 'İlerleme Takibi',
+      title: 'Ölçülebilir İlerleme',
       description:
-        'Öğrenme yolculuğunuzu takip edin, başarılarınızı görün ve motive olun.',
-      gradient: 'from-indigo-500 to-purple-500',
+        'Tamamlanan sayfaları, çözülen problemleri ve kalan süre hedeflerini tek panelde izle.',
+      gradient: 'from-violet-500 to-pink-500',
     },
   ];
 
@@ -105,11 +98,11 @@ export function LearningFeatures() {
             Platform Özellikleri
           </Badge>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
-            Modern Öğrenme Deneyimi
+            Fizik Çalışmalarını Güçlendiren Araçlar
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Teknoloji destekli öğrenme araçları ile daha etkili ve keyifli
-            bir öğrenme süreci yaşayın.
+            Çembersel hareket konusunu sadece okumakla kalma; simülasyonlar,
+            rehberli çözümler ve sınav pratiğiyle aktif öğrenme deneyimi yaşa.
           </p>
         </motion.div>
 

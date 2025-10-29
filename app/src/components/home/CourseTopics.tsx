@@ -21,40 +21,46 @@ import { curriculum } from '@/lessons';
 export function CourseTopics() {
   const router = useRouter();
 
-  // Calculate section statistics
+  // Circular motion curriculum phases with lesson ranges (inclusive)
   const sections = [
     {
-      id: 'fundamentals',
+      id: 'foundations',
       title: 'Temel Kavramlar',
       description:
-        'Programlamaya yeni başlayanlar için temel konular ve prensipler.',
-      gradient: 'from-blue-500/20 to-cyan-500/20',
-      textGradient: 'from-blue-500 to-cyan-500',
-      borderColor: 'border-blue-500/30',
+        'Açısal konum, hız, ivme ve periyot-frekans ilişkileri. Çembersel harekete sağlam bir başlangıç yap.',
+      gradient: 'from-sky-500/20 to-cyan-500/20',
+      textGradient: 'from-sky-500 to-cyan-500',
+      borderColor: 'border-sky-500/30',
+      orderRange: [1, 7] as const,
     },
     {
-      id: 'advanced',
-      title: 'İleri Seviye',
+      id: 'dynamics',
+      title: 'Dinamik ve Kuvvetler',
       description:
-        'Daha karmaşık konular, tasarım desenleri ve optimizasyon teknikleri.',
-      gradient: 'from-purple-500/20 to-pink-500/20',
-      textGradient: 'from-purple-500 to-pink-500',
+        'Merkezcil kuvvet, eğimli virajlar, dikey düzlem hareketi ve uydu yörüngeleriyle gerçek yaşam uygulamaları.',
+      gradient: 'from-indigo-500/20 to-blue-500/20',
+      textGradient: 'from-indigo-500 to-blue-500',
+      borderColor: 'border-indigo-500/30',
+      orderRange: [8, 14] as const,
+    },
+    {
+      id: 'advanced-analysis',
+      title: 'İleri Analiz ve Sınav Hazırlığı',
+      description:
+        'Açısal momentum, tork, eylemsizlik momenti, enerji yaklaşımları ve final test ile kapsamlı tekrar.',
+      gradient: 'from-purple-500/20 to-violet-500/20',
+      textGradient: 'from-purple-500 to-violet-500',
       borderColor: 'border-purple-500/30',
-    },
-    {
-      id: 'best-practices',
-      title: 'En İyi Pratikler',
-      description:
-        'Profesyonel geliştirme için kod kalitesi, test ve dokümantasyon.',
-      gradient: 'from-green-500/20 to-emerald-500/20',
-      textGradient: 'from-green-500 to-emerald-500',
-      borderColor: 'border-green-500/30',
+      orderRange: [15, 21] as const,
     },
   ];
 
   const sectionsWithStats = sections.map((section) => {
     const lessons = curriculum.lessons.filter(
-      (lesson) => lesson.meta.section === section.id
+      (lesson) =>
+        lesson.meta.section === 'physics-12' &&
+        lesson.meta.order >= section.orderRange[0] &&
+        lesson.meta.order <= section.orderRange[1]
     );
     const totalMinutes = lessons.reduce(
       (sum, lesson) => sum + lesson.meta.estimatedMinutes,
@@ -108,14 +114,15 @@ export function CourseTopics() {
           className="text-center mb-16"
         >
           <Badge variant="outline" className="mb-4 px-4 py-1.5">
-            Ders Kategorileri
+            Müfredat Yol Haritası
           </Badge>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
-            Seviyene Uygun İçerik
+            Çembersel Hareketi Katman Katman İnşa Et
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Temel seviyeden ileri seviyeye kadar kapsamlı bir müfredat.
-            Kendi hızında ilerle, istediğin yerden başla.
+            Temel kavramlardan ileri dinamiğe uzanan 21 sayfa boyunca hangi bölümde
+            hangi becerileri kazanacağınızı keşfedin. Kendi hızınızda ilerlerken
+            hangi sayfaların sizi beklediğini bilin.
           </p>
         </motion.div>
 
@@ -164,7 +171,7 @@ export function CourseTopics() {
                   <div className="flex items-center gap-6 mb-6 text-sm">
                     <div>
                       <div className="font-semibold text-foreground">
-                        {section.lessonCount} Ders
+                        {section.lessonCount} Sayfa
                       </div>
                       <div className="text-muted-foreground">İçerik</div>
                     </div>
@@ -201,7 +208,7 @@ export function CourseTopics() {
             onClick={() => router.push('/toc')}
             className="group"
           >
-            Tüm Müfredatı Görüntüle
+            Sayfa Sayfa Müfredatı İncele
             <ArrowRight className="ms-2 size-4 transition-transform group-hover:translate-x-1" />
           </Button>
         </motion.div>

@@ -54,8 +54,10 @@ export function StatsStrip() {
       (sum, section) => sum + section.totalMinutes,
       0
     );
-    const quizCount = curriculum.lessons.filter(
-      (lesson) => lesson.meta.quiz
+    const problemSetCount = curriculum.lessons.filter((lesson) =>
+      /(problem|test|uygulama|quiz|deneme)/i.test(
+        `${lesson.meta.slug} ${lesson.meta.title}`
+      )
     ).length;
     const completionPercent = totalLessons > 0
       ? Math.round((globalProgress.completedCount / totalLessons) * 100)
@@ -64,27 +66,27 @@ export function StatsStrip() {
     return [
       {
         icon: <BookOpen className="size-5" />,
-        label: 'Toplam Ders',
+        label: 'Toplam Sayfa',
         value: totalLessons,
-        description: 'İnteraktif ders mevcut',
+        description: 'Çembersel hareket içeriği',
       },
       {
         icon: <Clock className="size-5" />,
-        label: 'Toplam Süre',
+        label: 'Tahmini Çalışma Süresi',
         value: `${Math.ceil(totalMinutes / 60)}s`,
-        description: `${totalMinutes} dakika içerik`,
+        description: `${totalMinutes} dakika odaklı çalışma`,
       },
       {
         icon: <HelpCircle className="size-5" />,
-        label: 'Quizler',
-        value: quizCount,
-        description: 'Pratik değerlendirmeler',
+        label: 'Problem Setleri',
+        value: problemSetCount,
+        description: 'Sınav benzeri değerlendirmeler',
       },
       {
         icon: <Trophy className="size-5" />,
-        label: 'Tamamlanan',
+        label: 'Tamamlama Oranı',
         value: `%${completionPercent}`,
-        description: `${totalLessons} dersten ${globalProgress.completedCount} tanesi`,
+        description: `${totalLessons} sayfadan ${globalProgress.completedCount} tanesi`,
       },
     ];
   }, [globalProgress]);

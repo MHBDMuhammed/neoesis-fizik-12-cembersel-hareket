@@ -91,8 +91,8 @@ export function HeroSection() {
       {/* AI:SAFE-EDIT START - Hero content */}
       {/* Typewriter Title */}
       <TypewriterTitle
-        staticText="Anlayarak"
-        rotatingWords={['Öğren', 'Keşfet', 'Başar']}
+        staticText="Çembersel Hareketi"
+        rotatingWords={['Derinlemesine Anla', 'Modelle', 'Gerçek Hayatta Uygula']}
         interval={3000}
         typingSpeed={100}
         className="mb-8"
@@ -106,9 +106,10 @@ export function HeroSection() {
         className="mx-auto mb-12 max-w-3xl leading-relaxed text-muted-foreground"
         style={{ fontSize: 'clamp(1rem, 0.9rem + 0.5vw, 1.375rem)' }}
       >
-        İnteraktif dersler, 3D görselleştirmeler ve uygulamalı pratiklerle
-        öğrenme yolculuğunuza başlayın. Her ders, konuyu derinlemesine
-        anlamanız için tasarlandı.
+        12. sınıf fizik müfredatı için tasarlanan çembersel hareket yolculuğunda
+        deneysel videolar, parametrik grafikler ve sınav benzeri çözüm adımlarıyla
+        dönme dinamiğini tüm yönleriyle keşfedin. Her sayfa, kavramı hem sezgisel
+        hem de matematiksel olarak pekiştirmenize yardımcı olur.
       </motion.p>
       {/* AI:SAFE-EDIT END */}
 
@@ -131,17 +132,17 @@ export function HeroSection() {
             className="group relative overflow-hidden px-10 py-7 text-base font-semibold shadow-xl transition-all hover:shadow-2xl"
             style={{
               background:
-                'linear-gradient(135deg, oklch(0.55 0.15 265) 0%, oklch(0.60 0.18 280) 100%)',
+                'linear-gradient(135deg, oklch(0.55 0.12 220) 0%, oklch(0.62 0.14 190) 100%)',
               boxShadow:
-                '0 8px 24px -4px oklch(0.55 0.15 265 / 0.4), 0 0 0 0 oklch(0.55 0.15 265 / 0.4)',
+                '0 8px 24px -4px oklch(0.55 0.12 220 / 0.4), 0 0 0 0 oklch(0.55 0.12 220 / 0.4)',
             }}
             onMouseEnter={(e) => {
               e.currentTarget.style.boxShadow =
-                '0 12px 32px -4px oklch(0.55 0.15 265 / 0.5), 0 0 24px 0 oklch(0.55 0.15 265 / 0.3)';
+                '0 12px 32px -4px oklch(0.55 0.12 220 / 0.55), 0 0 24px 0 oklch(0.55 0.12 220 / 0.35)';
             }}
             onMouseLeave={(e) => {
               e.currentTarget.style.boxShadow =
-                '0 8px 24px -4px oklch(0.55 0.15 265 / 0.4), 0 0 0 0 oklch(0.55 0.15 265 / 0.4)';
+                '0 8px 24px -4px oklch(0.55 0.12 220 / 0.4), 0 0 0 0 oklch(0.55 0.12 220 / 0.4)';
             }}
           >
             <span className="relative z-10 flex items-center gap-2 text-white">
@@ -174,10 +175,10 @@ export function HeroSection() {
             size="lg"
             variant="outline"
             onClick={handleViewCurriculum}
-            className="group border-2 border-primary/20 bg-background/50 px-10 py-7 text-base font-semibold backdrop-blur-sm transition-all hover:border-primary/40 hover:bg-primary/5 hover:shadow-lg"
+            className="group border-2 border-primary/20 bg-background/50 px-10 py-7 text-base font-semibold backdrop-blur-sm text-foreground transition-all hover:border-primary/40 hover:bg-primary/5 hover:shadow-lg hover:text-primary dark:hover:text-primary"
           >
-            <span className="flex items-center gap-2">
-              <BookOpen className="size-5" />
+            <span className="flex items-center gap-2 transition-colors group-hover:text-primary">
+              <BookOpen className="size-5 transition-colors group-hover:text-primary" />
               Tüm Dersleri Gör
             </span>
           </Button>
@@ -185,7 +186,7 @@ export function HeroSection() {
       </motion.div>
 
       {/* Scroll Indicator */}
-      <ScrollIndicator text="Keşfetmeye devam et" />
+      <ScrollIndicator text="Müfredatı keşfet" />
     </motion.section>
   );
 }

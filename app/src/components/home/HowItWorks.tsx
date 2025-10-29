@@ -20,27 +20,27 @@ export function HowItWorks() {
     {
       number: 1,
       icon: BookOpen,
-      title: 'Dersi Seç ve İncele',
+      title: 'Kavramları Haritalandır',
       description:
-        'İlgilendiğin konuyu seç. Her ders, kavramları detaylı açıklamalar ve interaktif örneklerle sunar.',
+        'Açısal konum, hız ve ivme ilişkilerini kavramsal şemalar ve hatırlatma kartlarıyla zihninde konumlandır.',
       color: 'text-blue-500',
       bgColor: 'bg-blue-500/10',
     },
     {
       number: 2,
       icon: Lightbulb,
-      title: 'Pratik Yap ve Keşfet',
+      title: 'Simülasyonla Pekiştir',
       description:
-        'Code örnekleriyle pratik yap, 3D görselleştirmelerle kavramları keşfet. AI destekli geri bildirimlerle öğren.',
+        'İnteraktif animasyonları, deney videolarını ve parametreyi değiştirilebilir görselleri inceleyerek sezgini güçlendir.',
       color: 'text-purple-500',
       bgColor: 'bg-purple-500/10',
     },
     {
       number: 3,
       icon: Trophy,
-      title: 'Bilgini Test Et',
+      title: 'Problem Çöz ve Değerlendir',
       description:
-        'Quiz sorularıyla öğrendiklerini pekiştir. İlerleme takip sistemiyle başarını gör ve bir sonraki derse geç.',
+        'Sınav tipi sorularda denemeler yap, çözümleri incele ve kalan eksiklerini analiz ederek çalışma planını güncelle.',
       color: 'text-green-500',
       bgColor: 'bg-green-500/10',
     },
@@ -88,11 +88,12 @@ export function HowItWorks() {
             Nasıl Çalışır?
           </Badge>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
-            Üç Basit Adımda Öğren
+            Döngüyü Tamamla, Konuyu Sahiplen
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Neoesis ile öğrenme süreci basit ve etkilidir. İster yeni başlayan
-            ister deneyimli olun, kendi hızınızda ilerleyin.
+            Neoesis, çembersel hareketi öğrenirken kavram → deneyim → değerlendirme
+            adımlarını otomatikleştirir. Böylece her sayfada nedenini, nasılını ve
+            nereye uygulayacağını bilirsin.
           </p>
         </motion.div>
 

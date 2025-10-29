@@ -22,10 +22,32 @@ import { curriculum } from '@/lessons';
 export function FeaturedLessons() {
   const router = useRouter();
 
-  // Get first 3 lessons from fundamentals section
-  const featuredLessons = curriculum.lessons
-    .filter((lesson) => lesson.meta.section === 'fundamentals')
-    .slice(0, 3);
+  // Prioritize flagship circular motion pages; fall back to first pages if needed
+  const physicsLessons = curriculum.lessons.filter(
+    (lesson) => lesson.meta.section === 'physics-12'
+  );
+
+  const prioritizedSlugs = ['giris', 'merkezcil-kuvvet', 'final-test'];
+  const prioritizedLessons = prioritizedSlugs
+    .map((slug) => physicsLessons.find((lesson) => lesson.meta.slug === slug))
+    .filter(
+      (lesson): lesson is (typeof physicsLessons)[number] => Boolean(lesson)
+    );
+
+  const featuredLessons = [
+    ...prioritizedLessons,
+    ...physicsLessons.filter(
+      (lesson) =>
+        !prioritizedSlugs.includes(lesson.meta.slug) &&
+        !prioritizedLessons.some((item) => item.meta.slug === lesson.meta.slug)
+    ),
+  ].slice(0, 3);
+
+  const badgeTextBySlug: Record<string, string> = {
+    giris: 'Temel Kavramlar',
+    'merkezcil-kuvvet': 'Kuvvet Analizi',
+    'final-test': 'Sınav Simülasyonu',
+  };
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -61,14 +83,15 @@ export function FeaturedLessons() {
           className="text-center mb-16"
         >
           <Badge variant="outline" className="mb-4 px-4 py-1.5">
-            Öne Çıkan Dersler
+            Çembersel Hareket Modülleri
           </Badge>
           <h2 className="text-3xl font-bold tracking-tight sm:text-4xl mb-4">
-            Öğrenme Yolculuğunuza Başlayın
+            Müfredatın Kilit Sayfalarına Odaklanın
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Temel kavramlardan başlayarak adım adım ilerleyin. Her ders,
-            interaktif örnekler ve quizlerle desteklenir.
+            Başlangıç kavramlarından kuvvet analizine ve sınav pratiğine kadar
+            çembersel hareketin kritik duraklarını tek bakışta görün. Her sayfa,
+            animasyonlu görseller ve çözümlü problemlerde odaklanacağınız noktaları vurgular.
           </p>
         </motion.div>
 
@@ -86,9 +109,7 @@ export function FeaturedLessons() {
                 <CardHeader>
                   <div className="flex items-start justify-between mb-3">
                     <Badge variant="secondary">
-                      {lesson.meta.section === 'fundamentals' && 'Temel'}
-                      {lesson.meta.section === 'advanced' && 'İleri'}
-                      {lesson.meta.section === 'best-practices' && 'En İyi Pratikler'}
+                      {badgeTextBySlug[lesson.meta.slug] ?? '12. Sınıf Fizik'}
                     </Badge>
                     <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
                       <Clock className="size-4" />
@@ -151,7 +172,7 @@ export function FeaturedLessons() {
             onClick={() => router.push('/toc')}
             className="group"
           >
-            Tüm Dersleri Görüntüle
+            Tüm Çembersel Hareket Müfredatını Gör
             <ArrowRight className="ms-2 size-4 transition-transform group-hover:translate-x-1" />
           </Button>
         </motion.div>

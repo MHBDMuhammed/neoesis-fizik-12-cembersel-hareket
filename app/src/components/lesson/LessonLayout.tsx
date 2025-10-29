@@ -11,6 +11,7 @@ import { FocusMode } from './FocusMode';
 import { ReaderSettings } from './ReaderSettings';
 import { StickyTOC } from './StickyTOC';
 import { LessonNav } from './LessonNav';
+import { NavButtons } from './NavButtons';
 import { NotesPanel } from './notes/NotesPanel';
 import { TextHighlighter } from './notes/TextHighlighter';
 import { useLessonTimer } from '@/hooks/use-lesson-timer';
@@ -76,6 +77,8 @@ export function LessonLayout({
       </article>
 
       {lesson.meta.quiz && <Quiz lesson={lesson} />}
+
+      <NavButtons current={lesson} />
 
       <div ref={lastParagraphRef} className="h-px" aria-hidden="true" />
     </motion.div>
